@@ -170,10 +170,11 @@ namespace BuggyStudentCRUD.Controllers
             var student = await _context.Students.FindAsync(id);
             if (student != null)
             {
-
+                _context.Remove(student);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return View(student);
         }
 
         private bool StudentExists(int id)
