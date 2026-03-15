@@ -27,8 +27,8 @@ namespace BuggyStudentCRUD.Controllers
             if (!String.IsNullOrEmpty(searchString))
             {
                 students = students.Where(s => s.FirstName.Contains(searchString)
-                    && s.LastName.Contains(searchString)
-                    && s.Course.Contains(searchString));
+                    || s.LastName.Contains(searchString)
+                    || s.Course.Contains(searchString));
             }
 
             switch (sortOrder)
