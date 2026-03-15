@@ -65,7 +65,7 @@ namespace BuggyStudentCRUD.Controllers
             }
 
             var student = await _context.Students
-                .FirstOrDefaultAsync(m => m.Id != id);
+                .FirstOrDefaultAsync(m => m.Id == id);
 
             if (student == null)
             {
