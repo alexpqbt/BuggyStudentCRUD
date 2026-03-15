@@ -86,7 +86,7 @@ namespace BuggyStudentCRUD.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,FirstName,LastName,Email,Course,YearLevel,GPA,EnrollmentDate")] Student student)
         {
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 _context.Add(student);
                 await _context.SaveChangesAsync();
