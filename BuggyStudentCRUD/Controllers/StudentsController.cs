@@ -125,7 +125,7 @@ namespace BuggyStudentCRUD.Controllers
             {
                 try
                 {
-                    _context.Add(student);
+                    _context.Update(student);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
